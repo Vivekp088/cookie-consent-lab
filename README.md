@@ -1,5 +1,24 @@
 # VP Cookie Preferences · WordPress plugin
 
+[Launch Consent Studio](https://vivekp088.github.io/apps/consent/) · [All applications](https://vivekp088.github.io/apps/)
+
+Classify cookie names, test opt-in choices and export a WordPress policy.
+
+### Browser workflow
+
+Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+
+Enter names only. Compare decisions with your staging site, withdraw consent with “neither” and log observations. Paste the policy into VP Cookie Preferences. This tool models choices and never reads browser cookies.
+
+Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
+
+The browser workspace operates independently of the native tools below. Data stays in the local browser profile, without encryption or multi-user controls. File URL persistence varies by browser. Use a single tab and keep backups. The workspace accepts up to 10,000 operations.
+
+Run `node --test web/test.cjs` with Node 22 to verify the browser model and import rules.
+
+---
+
+
 [Interactive policy example](https://vivekp088.github.io/#consent) · [PHP integration](cookie-consent-lab.php) · [Decision tests](policy.test.mjs)
 
 This implementation includes an administrator inventory, an opt-in banner and a JavaScript API for features you control. The portfolio hosts an independent simulator. The plugin saves browser preferences in local storage.
