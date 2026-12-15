@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {decision, classify} from './policy.mjs';
+import {decision, classify} from './policy.js';
 test('essential stays available',()=>assert.equal(decision('essential'),'Allow'));
 test('optional defaults off',()=>assert.equal(decision('marketing'),'Block'));
 test('purposes are independent',()=>assert.deepEqual(

@@ -13,3 +13,13 @@ jobs:
         with:
           node-version: 22
       - run: node --test policy.test.mjs
+      - run: php -l cookie-consent-lab.php
+      - name: Package installable plugin
+        run: |
+          mkdir vp-cookie-preferences
+          cp cookie-consent-lab.php banner.css banner.js policy.js vp-cookie-preferences/
+          zip -r vp-cookie-preferences.zip vp-cookie-preferences
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-package
+          path: vp-cookie-preferences.zip

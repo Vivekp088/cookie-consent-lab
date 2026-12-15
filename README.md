@@ -1,16 +1,30 @@
-# Cookie consent lab
+# VP Cookie Preferences · WordPress plugin
 
-[Interactive simulator](https://vivekp088.github.io/#consent) · [Decision engine](policy.mjs) · [Policy tests](policy.test.mjs)
+[Interactive policy example](https://vivekp088.github.io/#consent) · [PHP integration](cookie-consent-lab.php) · [Decision tests](policy.test.mjs)
 
-My WordPress project used PHP and JavaScript for a consent banner, classification and an administrator review workflow. This standalone reconstruction tests how the decision changes when someone withdraws consent. It uses fictional entries, writes no cookies and contains no tracking scripts.
+This implementation includes an administrator inventory, an opt-in banner and a JavaScript API for features you control. The portfolio hosts an independent simulator. The plugin saves browser preferences in local storage.
 
-| Category | Initial decision | After analytics opt-in |
-| --- | --- | --- |
-| Essential | Allow | Allow |
-| Analytics | Block | Allow |
-| Marketing | Block | Block |
-| Unknown | Hold for review | Hold for review |
+## Installation and verification
 
-A single accept flag can mistakenly enable unrelated categories. The engine checks the requested purpose on every decision and requires a literal boolean. A review result means the item stays on hold.
+1. Download the repository ZIP and upload it under Plugins → Add New → Upload Plugin in a staging copy of WordPress 6.5+ with PHP 8.0+. Activate VP Cookie Preferences.
+2. In Settings → Cookie preferences, enter one record per line. For example, use `session_id|essential`, `view_count|analytics` and `campaign|marketing`. Unlisted entries, duplicate names and unknown purposes stay blocked. Use names only, never values.
+3. Integrate your optional code with the decision API. Check before each use and handle withdrawal. The theme must include the standard WordPress footer.
+4. Test in a fresh browser. Allow analytics alone, reload, then choose Cookie settings and reject optional features. Check that the integrated functionality stops.
 
-Run `node --test policy.test.mjs` with Node 22. The tests include withdrawal, inherited preferences and unrecognized purposes. Real deployment would also require script enforcement, an inventory review and integration testing. This demo makes no compliance determination.
+```js
+function updateViewCount() {
+  if (window.vpCookieAllowed?.('view_count')) {
+    // Start the site's optional measurement here.
+  } else {
+    // Stop measurement and remove any stored data your integration owns.
+  }
+}
+window.addEventListener('vpcl:change', updateViewCount);
+updateViewCount();
+```
+
+Run `node --test policy.test.mjs` with Node 22. Tests cover independent categories, withdrawal and unexpected inputs. The plugin does not intercept arbitrary third-party scripts, delete existing cookies or guarantee legal compliance. Integrators must implement those lifecycle actions. Test your caching configuration and browser storage settings before deployment.
+
+### Verification
+
+The plugin was activated in WordPress Playground with PHP 8.3. The integration check saved a category in the admin screen, confirmed the default denial, granted analytics, reloaded the page and withdrew the grant. CI also packages the four runtime files as a ZIP inside the downloadable workflow artifact.
