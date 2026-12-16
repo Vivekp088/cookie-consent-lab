@@ -1,14 +1,17 @@
-# VP Cookie Preferences · WordPress plugin
+# Consent Studio
 
-[Launch Consent Studio](https://vivekp088.github.io/apps/consent/) · [All applications](https://vivekp088.github.io/apps/)
+[Try the banner](https://vivekp088.github.io/apps/consent/) · [Download the WordPress plugin](https://vivekp088.github.io/apps/consent/vp-cookie-preferences.zip) · [Inventory CSV](web/inventory.csv)
 
-Classify cookie names, test opt-in choices and export a WordPress policy.
+Rehearse a visitor's choices, compare expected and observed behavior, then move a reviewed policy into WordPress.
 
-### Browser workflow
+## First review
 
-Open the link above or download this repository and open `web/index.html` in a modern browser. No installation or account is required. Start with a blank workspace, import the CSV template with your own non-sensitive records, or open practice data to explore the workflow.
+1. In the browser preview, check Analytics and save. Only session_id and view_count should be allowed. Reject optional features and verify that only session_id remains allowed.
+2. Review legacy. In this exercise it counts page views. Assign Analytics and note why. Unreviewed names block policy export.
+3. Record an active view_count observation after rejecting optional features. Find the mismatch in Evidence and download the review for follow-up.
+4. Export the WordPress policy under Files. See the staging instructions below. The preview uses a fictional site and never reads your cookies.
 
-Enter names only. Compare decisions with your staging site, withdraw consent with “neither” and log observations. Paste the policy into VP Cookie Preferences. This tool models choices and never reads browser cookies.
+Open web/index.html for an offline preview. Import cookie names and purposes only. Keep visitor identifiers and values out of the workspace.
 
 Use the table headers to sort, filter the results and export the current selection as CSV. Save a JSON workspace to preserve the full event history. Restoring a workspace replaces the current records after validation. A rejected import leaves the existing records unchanged.
 
@@ -25,7 +28,7 @@ This implementation includes an administrator inventory, an opt-in banner and a 
 
 ## Installation and verification
 
-1. Download the repository ZIP and upload it under Plugins → Add New → Upload Plugin in a staging copy of WordPress 6.5+ with PHP 8.0+. Activate VP Cookie Preferences.
+1. Download the [plugin ZIP](https://vivekp088.github.io/apps/consent/vp-cookie-preferences.zip) and upload it under Plugins → Add New → Upload Plugin in a staging copy of WordPress 6.5+ with PHP 8.0+. Activate VP Cookie Preferences.
 2. In Settings → Cookie preferences, enter one record per line. For example, use `session_id|essential`, `view_count|analytics` and `campaign|marketing`. Unlisted entries, duplicate names and unknown purposes stay blocked. Use names only, never values.
 3. Integrate your optional code with the decision API. Check before each use and handle withdrawal. The theme must include the standard WordPress footer.
 4. Test in a fresh browser. Allow analytics alone, reload, then choose Cookie settings and reject optional features. Check that the integrated functionality stops.
