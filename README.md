@@ -1,5 +1,7 @@
 # Consent Studio
 
+[Consent withdrawal · regression guide](CONTRIBUTING.md)
+
 [Try the banner](https://vivekp088.github.io/apps/consent/) · [Download the WordPress plugin](https://vivekp088.github.io/apps/consent/vp-cookie-preferences.zip) · [Inventory CSV](web/inventory.csv)
 
 Rehearse a visitor's choices, compare expected and observed behavior, then move a reviewed policy into WordPress.
