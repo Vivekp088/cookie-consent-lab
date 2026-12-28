@@ -15,3 +15,8 @@ test('withdrawal recomputes',()=>{
   opts.analytics=false;
   assert.equal(decision('analytics',opts),'Block');
 });
+test('null preferences keep optional purposes blocked without interrupting classification', () => {
+  const inventory = ['essential', 'analytics', 'marketing', 'unknown'].map(category => ({category}));
+  assert.deepEqual(classify(inventory, null).map(row => row.result),
+    ['Allow', 'Block', 'Block', 'Review']);
+});

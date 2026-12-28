@@ -2,7 +2,7 @@
 export function decision(category, choices = {}) {
   if (category === 'essential') return 'Allow';
   if (category !== 'analytics' && category !== 'marketing') return 'Review';
-  return Object.hasOwn(choices, category) && choices[category] === true ? 'Allow' : 'Block';
+  return choices != null && Object.hasOwn(choices, category) && choices[category] === true ? 'Allow' : 'Block';
 }
 export function classify(inventory, choices) {
   return inventory.map(({name, category}) => ({
